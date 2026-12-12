@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selamat Ulang Tahun yang ke 22, devi 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@400;500;600&family=Pacifico&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- bunga jatuh di latar -->
+  <div id="bg-flowers" aria-hidden="true"></div>
+
+  <!-- 1. LOADER -->
+  <div id="loader" class="screen">
+    <div class="loader-flower" id="loaderFlower"></div>
+    <p class="script-text">Menyiapkan sesuatu yang spesial untukmu...</p>
+  </div>
+
+  <!-- 2. KODE RAHASIA -->
+  <section id="lock" class="screen hidden">
+    <div class="lock-card">
+      <div class="lock-icon" id="lockIcon"></div>
+      <h2 id="lockTitle">devi, myfaforit person</h2>
+      <p class="lock-hint">Masukkan kode rahasia kita 🌸</p>
+      <div class="dots" id="dots"></div>
+      <div class="keypad" id="keypad"></div>
+    </div>
+  </section>
+
+  <!-- 3. KOTAK HADIAH -->
+  <section id="gift" class="screen hidden">
+    <p class="script-text">Ketuk kotak hadiah untuk membukanya, dan jangan lupa naikin volume 🎁</p>
+    <button id="giftBox" class="gift-box" aria-label="Buka hadiah">
+      <svg viewBox="0 0 120 130" width="150">
+        <g class="gift-lid">
+          <path d="M60 28 C40 -2 20 14 44 28 Z" fill="none" stroke="#f6c453" stroke-width="5" stroke-linecap="round"/>
+          <path d="M60 28 C80 -2 100 14 76 28 Z" fill="none" stroke="#f6c453" stroke-width="5" stroke-linecap="round"/>
+          <rect x="8" y="28" width="104" height="26" rx="4" fill="#e8587f"/>
+          <rect x="52" y="28" width="16" height="26" fill="#f6c453"/>
+        </g>
+        <rect x="14" y="54" width="92" height="70" rx="4" fill="#d9476f"/>
+        <rect x="52" y="54" width="16" height="70" fill="#f6c453"/>
+      </svg>
+    </button>
+  </section>
+
+  <div id="burst"></div>
+
+  <!-- 4. HALAMAN UTAMA -->
+  <main id="main" class="hidden">
+
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">✿ YOUR SPECIAL DAY ✿</p>
+      <h1 class="hero-title">
+        <span>Happy</span>
+        <em>Birthday</em>
+        <span id="heroName">devi</span>
+      </h1>
+      <p class="hero-date" id="heroDate">DECEMBER 29 · THE MOST SPECIAL DAY</p>
+      <p class="pill" id="cakeHint">Tap lilin untuk meniupnya! 🎂</p>
+
+      <button id="cake" class="cake" aria-label="Tiup lilin">
+        <svg viewBox="0 0 200 170" width="200">
+          <ellipse cx="100" cy="158" rx="88" ry="7" fill="#f4e8ee"/>
+          <rect x="30" y="112" width="140" height="44" rx="10" fill="#f1d9d6"/>
+          <rect x="44" y="76" width="112" height="40" rx="9" fill="#f58bb5"/>
+          <rect x="54" y="62" width="92" height="20" rx="6" fill="#fbe9f0"/>
+          <rect x="44" y="76" width="112" height="9" fill="#f9a8c8" opacity=".7"/>
+          <g class="candles">
+            <rect x="78"  y="34" width="8" height="30" rx="3" fill="#7fb7ff"/>
+            <rect x="96"  y="30" width="8" height="34" rx="3" fill="#ff9ebd"/>
+            <rect x="114" y="34" width="8" height="30" rx="3" fill="#ffd36e"/>
+            <g class="flames">
+              <ellipse class="flame" cx="82"  cy="26" rx="4.5" ry="9" fill="#ffc83d"/>
+              <ellipse class="flame" cx="100" cy="22" rx="4.5" ry="9" fill="#ffc83d" style="animation-delay:.2s"/>
+              <ellipse class="flame" cx="118" cy="26" rx="4.5" ry="9" fill="#ffc83d" style="animation-delay:.4s"/>
+            </g>
+          </g>
+        </svg>
+      </button>
+
+      <div class="hero-card">
+        <p id="heroMsg">Happy Birthday! Devi yang ke 22 🌸</p>
+        <small>— to someone who makes ordinary days feel a little more special. Stay happy and keep smiling. 🤍 —</small>
+      </div>
+      <div class="scroll-arrow">↓</div>
+    </section>
+
+    <!-- SURAT -->
+    <section class="section letter-section">
+      <p class="eyebrow center reveal">— A LETTER FOR YOU —</p>
+      <article class="letter reveal">
+        <p class="letter-date" id="letterDate">29 DECEMBER</p>
+        <h3 id="letterTitle"></h3>
+        <div id="letterBody"></div>
+      </article>
+    </section>
+
+    <!-- BUKET DIGITAL -->
+    <section class="section bouquet-section">
+      <p class="eyebrow center reveal">— MY FIRST GIFT —</p>
+      <h2 class="section-title reveal">Digital Bouquet</h2>
+      <p class="section-sub reveal">Setiap bunga menyimpan pesan kecil untukmu</p>
+      <div class="bouquet reveal" id="bouquet">
+        <svg class="stems" viewBox="0 0 300 300" id="stems"></svg>
+        <div class="pot"></div>
+      </div>
+      <p class="bouquet-quote" id="bouquetQuote">Ketuk salah satu bunga 🌷</p>
+    </section>
+
+    <!-- FOTO -->
+    <section class="section">
+      <p class="eyebrow center reveal">— A COLLECTION OF MEMORIES —</p>
+      <h2 class="section-title reveal">Our Photo Memories</h2>
+      <p class="section-sub reveal">Setiap gambar menyimpan cerita yang indah</p>
+      <div class="polaroid-grid" id="photoGrid"></div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section journey-section">
+      <p class="eyebrow center reveal">— OUR STORY —</p>
+      <h2 class="section-title reveal">Jurnal Perjalanan Kita</h2>
+      <p class="section-sub reveal">Bagaimana takdir membuat kita bertemu dan bertumbuh bersama</p>
+      <div class="timeline" id="timeline"><div class="timeline-line"></div></div>
+    </section>
+
+    <!-- MUSIK -->
+    <section class="section">
+      <p class="eyebrow center reveal">— OUR PLAYLIST —</p>
+      <h2 class="section-title reveal">Lagu Untukmu</h2>
+      <div class="player reveal">
+        <div class="disc" id="disc"><span>🌸</span></div>
+        <h3 id="songTitle">—</h3>
+        <p id="songArtist">—</p>
+        <div class="progress">
+          <span id="timeNow">0:00</span>
+          <input type="range" id="seek" min="0" max="100" value="0">
+          <span id="timeTotal">0:00</span>
+        </div>
+        <div class="controls">
+          <button id="prevBtn" aria-label="Sebelumnya">⏮</button>
+          <button id="playBtn" class="play" aria-label="Putar">▶</button>
+          <button id="nextBtn" aria-label="Berikutnya">⏭</button>
+        </div>
+        <ul class="playlist" id="playlist"></ul>
+      </div>
+    </section>
+
+    <!-- TOPLES -->
+    <section class="section jar-section">
+      <p class="eyebrow center reveal">— FROM MY HEART TO YOURS —</p>
+      <h2 class="section-title reveal">Reasons I'm Grateful To Know You</h2>
+      <p class="section-sub reveal">Kocok toples dan ambil sebuah catatan 📝</p>
+      <div class="jar" id="jar">
+        <svg viewBox="0 0 120 150" width="130">
+          <rect x="30" y="8" width="60" height="14" rx="4" fill="#f58bb5"/>
+          <path d="M36 22 H84 V34 C102 42 106 54 106 70 V128 C106 140 98 146 88 146 H32 C22 146 14 140 14 128 V70 C14 54 18 42 36 34 Z"
+                fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.5)" stroke-width="2.5"/>
+          <g id="jarNotes"></g>
+        </svg>
+      </div>
+      <button id="shakeBtn" class="btn-pink">📝 Kocok toplesnya</button>
+      <div class="note-card" id="noteCard">
+        <div class="note-emoji" id="noteEmoji">💌</div>
+        <p id="noteText"></p>
+        <small id="noteCount"></small>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="script-text">Selamat ulang tahun, Mpruyy. Aku selalu di sini. 💗</p>
+    </footer>
+  </main>
+
+  <!-- tombol musik melayang -->
+  <button id="musicFab" class="fab hidden" aria-label="Musik">♫</button>
+  <audio id="audio" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
